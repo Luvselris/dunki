@@ -297,6 +297,16 @@
     </div>
 
     <div class="form-group">
+      <label>หัวข้อหน้ารีวิว</label>
+      <input type="text" id="reviewHeading" class="input-pill" value="plus here 👇🏻">
+    </div>
+
+    <div class="form-group">
+      <label>ข้อความท้ายหน้า</label>
+      <input type="text" id="footerCaption" class="input-pill" value="thank you for supporting dunki">
+    </div>
+
+    <div class="form-group">
       <label>ลิงก์เพลง (.mp3)</label>
       <input type="text" id="musicUrl" class="input-pill" value="https://file.garden/asG8Gt-rqWIpi3II/Lamp%20-%20Hatachi%20no%20Koi%20(Karaoke%20Lyrics).mp3">
     </div>
@@ -492,6 +502,8 @@
           if (data.shopName) document.getElementById("shopName").value = data.shopName;
           if (data.bioText) document.getElementById("bioText").value = data.bioText;
           if (data.highlightTitle) document.getElementById("highlightTitle").value = data.highlightTitle;
+          if (data.reviewHeading) document.getElementById("reviewHeading").value = data.reviewHeading;
+          if (data.footerCaption) document.getElementById("footerCaption").value = data.footerCaption;
           if (data.musicUrl) document.getElementById("musicUrl").value = data.musicUrl;
           if (Array.isArray(data.highlights) && data.highlights.length > 0) {
             highlightsData = data.highlights.map(h => ({
@@ -559,6 +571,8 @@
         shopName: document.getElementById("shopName").value.trim() || "dunki",
         bioText: document.getElementById("bioText").value,
         highlightTitle: document.getElementById("highlightTitle").value.trim() || "slip - chat",
+        reviewHeading: document.getElementById("reviewHeading").value.trim() || "plus here 👇🏻",
+        footerCaption: document.getElementById("footerCaption").value.trim() || "thank you for supporting dunki",
         musicUrl: document.getElementById("musicUrl").value.trim() || DEFAULT_MUSIC,
         highlights: highlightsData,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
