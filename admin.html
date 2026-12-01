@@ -10,13 +10,15 @@
 
   <style>
     :root {
-      --primary: #ff9ebb;
-      --soft-pink: #ffeaf1;
-      --soft-yellow: #fff8d6;
-      --card-bg: #ffffff;
-      --border: #f9c7d8;
-      --text: #58464c;
-      --text-muted: #88747b;
+      --lilac-soft: #C8BFE7;
+      --lilac-mist: #BAD0EE;
+      --blue-soft: #BFD7ED;
+      --blue-sky: #A9CCE3;
+      --lavender-ice: #ECEBF7;
+      --bg-ice: #E1F0F6;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #4F5D73;
+      --text-muted: #7A889E;
     }
 
     * {
@@ -27,8 +29,11 @@
     }
 
     body {
-      background: linear-gradient(160deg, #ffeef4 0%, #fff9df 55%, #ffe8f0 100%);
-      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, #C8BFE7 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, #A9CCE3 0%, transparent 48%),
+        linear-gradient(165deg, #ECEBF7 0%, #E1F0F6 55%, #BFD7ED 100%);
+      color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -40,64 +45,64 @@
       width: 100%;
       max-width: 480px;
       background: var(--card-bg);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--lilac-soft);
       border-radius: 28px;
-      padding: 26px;
-      box-shadow: 0 10px 30px rgba(247, 166, 194, 0.2);
+      padding: 24px 20px;
+      box-shadow: 0 10px 28px rgba(138, 158, 194, 0.24);
     }
 
     .header-title {
       text-align: center;
-      color: #d95b84;
-      font-size: 21px;
+      color: #5C6784;
+      font-size: 20px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     label {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
     .input-pill {
       width: 100%;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--blue-soft);
       border-radius: 18px;
-      padding: 10px 16px;
-      font-size: 14px;
+      padding: 10px 15px;
+      font-size: 13.5px;
       outline: none;
-      background: #fffdf9;
-      color: var(--text);
+      background: #ffffff;
+      color: var(--text-main);
     }
 
     .input-pill:focus, textarea.input-pill:focus {
-      border-color: var(--primary);
-      background: #fff;
+      border-color: var(--lilac-soft);
+      box-shadow: 0 0 0 3px rgba(200, 191, 231, 0.35);
     }
 
     textarea.input-pill {
-      min-height: 90px;
+      min-height: 86px;
       border-radius: 16px;
       resize: vertical;
     }
 
     .file-select-box {
       display: block;
-      border: 1.5px dashed var(--primary);
+      border: 1.5px dashed var(--lilac-soft);
       border-radius: 14px;
       padding: 10px;
       text-align: center;
-      background: linear-gradient(135deg, #fff5f8, #fffbe3);
+      background: linear-gradient(135deg, var(--lavender-ice), var(--bg-ice));
       margin-top: 6px;
       font-size: 13px;
       cursor: pointer;
-      color: #58464c;
+      color: var(--text-main);
     }
 
     .file-select-box input {
@@ -111,8 +116,8 @@
       overflow: hidden;
       margin-top: 8px;
       display: none;
-      border: 1px solid var(--border);
-      background: #fff9fb;
+      border: 1.5px solid var(--blue-soft);
+      background: var(--bg-ice);
     }
 
     .preview-box img {
@@ -123,18 +128,18 @@
     }
 
     .preview-avatar {
-      width: 75px;
-      height: 75px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       margin: 8px auto 0 auto;
     }
 
     .hl-box {
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--blue-soft);
       border-radius: 18px;
       padding: 12px;
       margin-bottom: 12px;
-      background: #fffdf9;
+      background: linear-gradient(145deg, #ffffff, var(--bg-ice));
     }
 
     .hl-thumbs {
@@ -149,7 +154,7 @@
       aspect-ratio: 9 / 16;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--lilac-soft);
       background: #fff;
     }
 
@@ -164,7 +169,7 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      background: rgba(88, 70, 76, 0.85);
+      background: rgba(79, 93, 115, 0.85);
       color: #fff;
       border: none;
       border-radius: 50%;
@@ -175,11 +180,11 @@
     }
 
     .review-admin-item {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--blue-soft);
       border-radius: 16px;
       padding: 10px 14px;
       margin-bottom: 8px;
-      background: #fffdf9;
+      background: #ffffff;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -187,9 +192,9 @@
     }
 
     .btn-delete-review {
-      background: #ffeaf1;
-      border: 1px solid var(--border);
-      color: #c9537a;
+      background: var(--lavender-ice);
+      border: 1px solid var(--lilac-soft);
+      color: var(--text-main);
       border-radius: 12px;
       padding: 5px 10px;
       font-size: 12px;
@@ -199,21 +204,21 @@
 
     .btn-submit {
       width: 100%;
-      background: linear-gradient(135deg, #ff9ebb 0%, #ffe699 100%);
-      color: #573d46;
-      border: 1px solid #f4b8cc;
+      background: linear-gradient(135deg, var(--lilac-soft) 0%, var(--blue-soft) 55%, var(--blue-sky) 100%);
+      color: #46546B;
+      border: none;
       border-radius: 22px;
       padding: 12px;
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(247, 166, 194, 0.28);
+      box-shadow: 0 6px 16px rgba(169, 204, 227, 0.42);
       margin-top: 10px;
     }
 
     .btn-logout {
-      background: #fff4f8;
-      color: #6b545c;
+      background: var(--lavender-ice);
+      color: var(--text-main);
       box-shadow: none;
       margin-top: 8px;
     }
